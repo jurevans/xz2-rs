@@ -35,8 +35,10 @@
     // change to `MYTHREAD_WIN95` if targeting Windows XP or earlier
     #define MYTHREAD_VISTA 1
 #else
-    #define _POSIX_C_SOURCE 199506L
-    #define MYTHREAD_POSIX 1
+    #if !defined(__wasm32__)
+      #define _POSIX_C_SOURCE 199506L
+      #define MYTHREAD_POSIX 1
+    #endif
 #endif
 
 #if defined(__sun)
